@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cj6hc2weypq6w"
+path="res://.godot/imported/3. Goodbye Sweet Alien.wav-1c00c3dc29618638175a0418e3c093a0.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. Goodbye Sweet Alien.wav"
+dest_files=["res://.godot/imported/3. Goodbye Sweet Alien.wav-1c00c3dc29618638175a0418e3c093a0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

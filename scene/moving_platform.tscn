@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://xo1b8dlsxivh"]
+
+[ext_resource type="Texture2D" uid="uid://bk0yul7jbbxbh" path="res://Assets/Tileset/Autotile_Grass_and_Dirt_Path_Tileset.png" id="1_lenne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wp5od"]
+size = Vector2(49, 17)
+
+[sub_resource type="Animation" id="Animation_lenne"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8w8fh"]
+resource_name = "move"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(80, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x6s1t"]
+_data = {
+&"RESET": SubResource("Animation_lenne"),
+&"move": SubResource("Animation_8w8fh")
+}
+
+[node name="MovingPlatform" type="Node2D" unique_id=239613406]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=908941854]
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=514942425]
+texture_filter = 1
+texture = ExtResource("1_lenne")
+region_enabled = true
+region_rect = Rect2(239.02017, 16.421062, 49.263214, 16.568516)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1074801446]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_wp5od")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=2011684819]
+libraries/ = SubResource("AnimationLibrary_x6s1t")
+autoplay = &"move"

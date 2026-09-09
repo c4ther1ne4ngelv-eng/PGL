@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ccnva2o52dg33"]
+
+[ext_resource type="Script" uid="uid://c3b5lfdwjii7x" path="res://Scrips/enemy.gd" id="1_f87vc"]
+[ext_resource type="Texture2D" uid="uid://bhj6on1b0w057" path="res://Assets/Enemies/SLIME/Slime_Attack.png" id="1_h08p8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f87vc"]
+atlas = ExtResource("1_h08p8")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u16h"]
+atlas = ExtResource("1_h08p8")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7koy"]
+atlas = ExtResource("1_h08p8")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wp5od"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f87vc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8u16h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7koy")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k56px"]
+size = Vector2(15, 9)
+
+[node name="Enemy" type="Area2D" unique_id=1421706339]
+script = ExtResource("1_f87vc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=387176476]
+texture_filter = 1
+scale = Vector2(1.092, 1.092)
+sprite_frames = SubResource("SpriteFrames_wp5od")
+animation = &"running"
+autoplay = "running"
+frame_progress = 0.6408157
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1230471428]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_k56px")
+
+[node name="Timer" type="Timer" parent="." unique_id=979536409]
+wait_time = 2.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
